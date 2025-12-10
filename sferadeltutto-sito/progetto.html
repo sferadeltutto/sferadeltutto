@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Progetto - Sfera del Tutto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+<nav>
+    <div class="nav-container">
+        <div class="nav-logo">
+            <a href="index.html"><img src="assets/logo.png" alt="Logo"></a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="mendelev.html">Noi siamo Mendelev</a></li>
+            <li><a href="progetto.html">Il Progetto</a></li>
+            <li><a href="contatti.html">Contatti</a></li>
+        </ul>
+    </div>
+</nav>
+
+
+    
+<div class="section">
+    <h2>Il Progetto — Distribuzione Matematica della Sfera del Tutto</h2>
+    <p>
+        L’obiettivo è rappresentare la Tavola Periodica all'interno di una struttura sferica
+        completa, dove ogni elemento chimico trova una posizione definita da criteri
+        matematici coerenti e riproducibili.
+        Il modello scelto è: <strong>Bande (periodi) + Equal-Area interno + Offset Aureo</strong>.
+    </p>
+</div>
+
+<div class="section">
+    <h2>1) Suddivisione in Bande (Periodi)</h2>
+    <p>
+        La sfera viene divisa in sette bande orizzontali, una per ogni periodo.
+        Le bande sono equidistanti in latitudine secondo la formula:
+    </p>
+    <p>
+        <code>
+        latitudine_i = 90° − 180° · (i / (P − 1))
+        </code>
+    </p>
+    <p>
+        dove P = 7 periodi e i = 0…6. <br>
+        Questo crea sette fasce regolari dalla zona polare nord alla zona polare sud.
+    </p>
+</div>
+
+<div class="section">
+    <h2>2) Distribuzione Equal-Area lungo la Longitudine</h2>
+    <p>
+        Ogni banda contiene un numero specifico di elementi (legate alla struttura dei periodi).
+        La distribuzione lungo la longitudine segue la logica equal-area:
+    </p>
+    <p>
+        <code>
+        longitudine_j = 360° · (j / N)
+        </code>
+    </p>
+    <p>
+        dove N è il numero di elementi del periodo e j = 0…N−1.
+        Questo garantisce una separazione uniforme attorno alla sfera.
+    </p>
+</div>
+
+<div class="section">
+    <h2>3) Offset Aureo (Fibonacci)</h2>
+    <p>
+        Per evitare allineamenti verticali tra periodi, ogni banda viene ruotata utilizzando
+        il numero aureo, ottenendo una disposizione naturale simile ai pattern dei girasoli.
+    </p>
+    <p>
+        <code>
+        φ = (1 + √5) / 2
+        </code><br><br>
+        <code>
+        offset_i = (i · φ) · (180° / π)
+        </code>
+    </p>
+    <p>
+        L’offset viene sommato alla longitudine dei punti della banda,
+        rompendo la simmetria e aumentando l’uniformità visiva.
+    </p>
+</div>
+
+<div class="section">
+    <h2>4) Conversione in Coordinate 3D</h2>
+    <p>
+        Le posizioni finali vengono trasformate in coordinate tridimensionali
+        per essere utilizzate in modelli WebGL, grafica 3D o mappe interattive.
+    </p>
+    <p><code>x = cos(lat) · cos(lon)</code></p>
+    <p><code>y = cos(lat) · sin(lon)</code></p>
+    <p><code>z = sin(lat)</code></p>
+    <p>
+        Le coordinate sono calcolate su una sfera di raggio 1.
+    </p>
+</div>
+
+<div class="section">
+    <h2>5) Output Finale</h2>
+    <p>
+        Per ciascuno dei 118 elementi vengono prodotti:
+    </p>
+    <ul style="text-align:left; max-width:500px; margin:10px auto;">
+        <li>Numero atomico Z</li>
+        <li>Simbolo dell’elemento</li>
+        <li>Periodo</li>
+        <li>Latitudine (°)</li>
+        <li>Longitudine (°)</li>
+        <li>Coordinate 3D (x, y, z)</li>
+    </ul>
+    <p>
+        
+    </p>
+</div>
+
+
+</body>
+</html>
